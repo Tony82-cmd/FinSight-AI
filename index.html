@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>FinSight AI — Expense Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>FinSight<span class="brand-ai"> AI</span><small>PERSONAL FINANCE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#transactions"><span>⇄</span> Transactions</a>
+        <a class="nav-link" href="#budgets"><span>◎</span> Budgets</a>
+        <a class="nav-link" href="#insights"><span>✧</span> AI Insights</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><div class="tip-icon">✦</div><b>Small steps add up.</b><p>Track consistently to understand where your money goes.</p></div>
+        <div class="profile"><div class="avatar">Y</div><div><b>Your workspace</b><small>Personal account</small></div><span class="profile-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow">PERSONAL FINANCE DASHBOARD</div><h1 id="greeting">Good evening</h1></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><button class="btn btn-primary" id="addTopBtn">＋ Add expense</button></div>
+      </header>
+
+      <section id="overview" class="section">
+        <div class="section-heading"><div><h2>Your financial snapshot</h2><p>A clear view of your money, all in one place.</p></div><div class="month-select"><label for="monthFilter">MONTH</label><input type="month" id="monthFilter"></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Monthly income</span><span class="stat-icon income-icon">↗</span></div><div class="stat-value" id="incomeValue">₹0</div><div class="stat-foot"><span class="dot green"></span><span id="incomeFoot">Set your monthly income</span><button class="text-btn" id="editIncomeBtn">Edit</button></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon expense-icon">↘</span></div><div class="stat-value" id="expenseValue">₹0</div><div class="stat-foot"><span class="dot blue"></span><span id="expenseFoot">For selected month</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Remaining balance</span><span class="stat-icon balance-icon">◈</span></div><div class="stat-value" id="balanceValue">₹0</div><div class="stat-foot"><span class="dot purple"></span><span id="balanceFoot">Income minus expenses</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Transactions</span><span class="stat-icon count-icon">▤</span></div><div class="stat-value" id="countValue">0</div><div class="stat-foot"><span class="dot amber"></span><span>Recorded this month</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>Spending breakdown</h3><p>Where your money went this month</p></div><span class="panel-tag">BY CATEGORY</span></div><div class="chart-wrap"><canvas id="categoryChart"></canvas><div class="chart-center"><strong id="chartTotal">₹0</strong><small>Total spent</small></div></div><div class="legend" id="chartLegend"></div></article>
+          <article class="panel trend-panel"><div class="panel-head"><div><h3>Spending trend</h3><p>Daily expenses in the selected month</p></div><span class="panel-tag">DAILY</span></div><div class="trend-wrap"><canvas id="trendChart"></canvas></div></article>
+        </div>
+      </section>
+
+      <section id="transactions" class="section lower-section">
+        <div class="section-heading"><div><h2>Recent transactions</h2><p>Review, edit or remove your recorded expenses.</p></div><button class="btn btn-secondary" id="exportBtn">⇩ Export CSV</button></div>
+        <article class="panel table-panel">
+          <div class="table-tools"><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search transactions..."></div><select id="categoryFilter"><option value="All">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Education</option><option>Other</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+          <div class="empty-state" id="emptyTransactions"><div class="empty-icon">↗</div><b>No expenses yet</b><p>Add your first expense to start understanding your spending.</p><button class="btn btn-primary" id="emptyAddBtn">＋ Add your first expense</button></div>
+          <div class="table-foot"><span id="transactionCount">0 transactions</span><span>Amounts in Indian Rupees (INR)</span></div>
+        </article>
+      </section>
+
+      <section id="budgets" class="section lower-section">
+        <div class="section-heading"><div><h2>Monthly budgets</h2><p>Set category limits and keep spending on track.</p></div><button class="btn btn-secondary" id="editBudgetsBtn">Edit budgets</button></div>
+        <article class="panel budget-panel"><div id="budgetList" class="budget-list"></div></article>
+      </section>
+
+      <section id="insights" class="section lower-section">
+        <div class="section-heading"><div><h2>AI spending insights</h2><p>Get a practical review of your spending habits.</p></div><span class="ai-pill">✦ POWERED BY AI</span></div>
+        <article class="ai-panel"><div class="ai-visual">✧</div><div class="ai-copy"><h3>Make your money work smarter.</h3><p>FinSight AI reviews the expenses you've entered and suggests realistic ways to manage your monthly budget.</p><button class="btn btn-light" id="analyzeBtn">✦ Analyze my spending</button><small id="aiStatus">AI setup required for personalized analysis.</small></div></article>
+        <article class="panel analysis-panel" id="analysisPanel" hidden><div class="panel-head"><div><h3>Your spending analysis</h3><p>Based on your selected month</p></div><span class="panel-tag">AI REPORT</span></div><div id="analysisText" class="analysis-text"></div></article>
+      </section>
+
+      <footer>FinSight AI <span>•</span> A personal budgeting companion. Not professional financial advice.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="expenseModal" hidden><div class="modal"><div class="modal-head"><div><span class="eyebrow">TRANSACTION DETAILS</span><h2 id="expenseModalTitle">Add an expense</h2></div><button class="close-btn" data-close="expenseModal">×</button></div><form id="expenseForm"><label>Description<input id="description" required maxlength="100" placeholder="e.g. Lunch with friends"></label><div class="form-row"><label>Amount (₹)<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Category<select id="category" required><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Education</option><option>Other</option></select></label></div><label>Date<input id="expenseDate" type="date" required></label><div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="expenseModal">Cancel</button><button class="btn btn-primary" type="submit" id="saveExpenseBtn">Save expense</button></div><p class="form-error" id="expenseError"></p></form></div></div>
+
+  <div class="modal-backdrop" id="incomeModal" hidden><div class="modal small-modal"><div class="modal-head"><div><span class="eyebrow">MONTHLY SETTINGS</span><h2>Set your income</h2></div><button class="close-btn" data-close="incomeModal">×</button></div><form id="incomeForm"><label>Monthly income (₹)<input id="monthlyIncome" type="number" min="0" step="0.01" required placeholder="e.g. 30000"></label><p class="muted">This is used to calculate your remaining balance.</p><div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="incomeModal">Cancel</button><button class="btn btn-primary">Save income</button></div></form></div></div>
+
+  <div class="modal-backdrop" id="budgetModal" hidden><div class="modal"><div class="modal-head"><div><span class="eyebrow">MONTHLY SETTINGS</span><h2>Category budgets</h2></div><button class="close-btn" data-close="budgetModal">×</button></div><form id="budgetForm"><div class="budget-form-grid" id="budgetInputs"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="budgetModal">Cancel</button><button class="btn btn-primary">Save budgets</button></div></form></div></div>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
